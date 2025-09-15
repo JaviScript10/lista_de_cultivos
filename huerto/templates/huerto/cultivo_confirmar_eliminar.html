@@ -1,0 +1,48 @@
+{% extends 'huerto/base.html' %}
+
+{% block title %}Eliminar Cultivo - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación
+                    </h4>
+                </div>
+                
+                <div class="card-body text-center p-4">
+                    <i class="bi bi-trash3 display-1 text-danger mb-3"></i>
+                    
+                    <h5 class="mb-3">¿Estás seguro de eliminar este cultivo?</h5>
+                    
+                    <div class="alert alert-warning">
+                        <strong>{{ object.nombre }}</strong><br>
+                        <small class="text-muted">
+                            Sembrado el {{ object.fecha_siembra|date:"d/m/Y" }} en {{ object.sector.nombre }}
+                        </small>
+                    </div>
+                    
+                    <p class="text-muted mb-4">
+                        Esta acción no se puede deshacer. Se eliminará permanentemente toda la información del cultivo.
+                    </p>
+                    
+                    <form method="post" class="d-inline">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <a href="{% url 'cultivos:lista' %}" class="btn btn-secondary me-md-2">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

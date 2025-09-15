@@ -1,0 +1,108 @@
+{% extends 'huerto/base.html' %}
+
+{% block title %}Lista de Cultivos - {{ block.super }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="bi bi-garden"></i> Mi Huerto Urbano
+                </h1>
+                <p class="lead">Gestiona tus cultivos y haz crecer tu jardín</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="{% url 'cultivos:crear' %}" class="btn btn-light btn-lg">
+                    <i class="bi bi-plus-circle"></i> Nuevo Cultivo
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    {% if cultivos %}
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4">
+                    <i class="bi bi-list-check"></i> Mis Cultivos 
+                    <span class="badge bg-success">{{ cultivos|length }}</span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for cultivo in cultivos %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 card-hover shadow-sm">
+                    <div class="card-header bg-light">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">
+                                <i class="bi bi-seed"></i> {{ cultivo.nombre }}
+                            </h5>
+                            {% if cultivo.estado == 'semilla' %}
+                                <span class="badge bg-warning status-badge">
+                                    <i class="bi bi-circle"></i> {{ cultivo.get_estado_display }}
+                                </span>
+                            {% elif cultivo.estado == 'crecimiento' %}
+                                <span class="badge bg-info status-badge">
+                                    <i class="bi bi-arrow-up"></i> {{ cultivo.get_estado_display }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-success status-badge">
+                                    <i class="bi bi-check-circle"></i> {{ cultivo.get_estado_display }}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-calendar3"></i> Sembrado el: 
+                                <strong>{{ cultivo.fecha_siembra|date:"d/m/Y" }}</strong>
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-geo-alt"></i> Ubicación: 
+                                <span class="badge bg-secondary">{{ cultivo.sector.nombre }}</span>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'cultivos:editar' cultivo.id %}" 
+                               class="btn btn-outline-primary btn-sm flex-fill">
+                                <i class="bi bi-pencil"></i> Editar
+                            </a>
+                            <a href="{% url 'cultivos:eliminar' cultivo.id %}" 
+                               class="btn btn-outline-danger btn-sm flex-fill">
+                                <i class="bi bi-trash"></i> Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Estado vacío -->
+        <div class="row justify-content-center">
+            <div class="col-md-6 text-center">
+                <div class="py-5">
+                    <i class="bi bi-seedling display-1 text-muted mb-4"></i>
+                    <h3 class="text-muted">¡Comienza tu huerto!</h3>
+                    <p class="text-muted mb-4">
+                        Aún no tienes cultivos registrados. Agrega tu primera planta y comienza a cultivar.
+                    </p>
+                    <a href="{% url 'cultivos:crear' %}" class="btn btn-success btn-lg">
+                        <i class="bi bi-plus-circle"></i> Crear mi primer cultivo
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
